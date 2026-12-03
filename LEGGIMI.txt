@@ -1,4 +1,8 @@
-# Fidelity Wallet — PWA v13.11
+# Fidelity Wallet — PWA v13.12
+
+## Novità v13.12
+- Nuova icona a tutta grandezza (portafoglio con carte fedeltà italiane: Conad, MediaWorld, Esselunga, Coop, IKEA).
+- Service worker v13.12: apri l'app online una volta per ricevere l'aggiornamento.
 
 ## Novità v13.11
 - La versione vicino al logo ora si aggiorna: l'app non usa più la copia in cache della pagina (il service worker chiede sempre la versione fresca alla rete) e confronta da sola la versione in uso con quella pubblicata. Se è diversa compare l'avviso «Aggiorna» (svuota solo le copie dell'app, mai le carte). Puoi anche toccare la versione accanto al logo, oppure usare «Controlla aggiornamenti» in fondo alle Impostazioni.

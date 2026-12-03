@@ -17,9 +17,9 @@
     
     <!-- Dynamic Manifest -->
     <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png?v=13.11">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=13.11">
-    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=13.11">
+    <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png?v=13.12">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=13.12">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=13.12">
 
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -74,7 +74,7 @@
         header.sticky { padding-top: env(safe-area-inset-top); height: calc(3.5rem + env(safe-area-inset-top)); }
         .sticky.top-14 { top: calc(3.5rem + env(safe-area-inset-top)); }
         /* Pannelli a tutto schermo: margini sicuri e altezza reale (dvh) */
-        /* v13.11: selezione multipla */
+        /* v13.12: selezione multipla */
         .fw-sel-ov{position:absolute;inset:0;z-index:30;border-radius:inherit;cursor:pointer;background:rgba(15,23,42,.45);transition:background .15s}
         .fw-sel-on .fw-sel-ov{background:rgba(79,70,229,.28)}
         .fw-sel-on{outline:3px solid #6366f1;outline-offset:-3px}
@@ -203,10 +203,10 @@
     <!-- HEADER MINIMAL MOBILE-OPTIMIZED -->
     <header class="bg-cardLight/80 dark:bg-cardDark/80 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-800/60 sticky top-0 z-40 px-4 h-14 flex items-center justify-between shadow-sm">
         <div class="flex items-center space-x-2.5 min-w-0 flex-1">
-            <img src="./icons/icon-96.png?v=13.11" alt="" width="32" height="32" class="w-8 h-8 rounded-xl shadow-md shadow-black/30 shrink-0">
+            <img src="./icons/icon-96.png?v=13.12" alt="" width="32" height="32" class="w-8 h-8 rounded-xl shadow-md shadow-black/30 shrink-0">
             <div class="min-w-0">
                 <h1 class="font-black text-xs tracking-tight text-slate-900 dark:text-white flex items-center">
-                    Fidelity Wallet <span class="ml-1.5 px-1.5 py-0.2 rounded-full text-[8px] bg-emerald-500/20 text-emerald-500 font-extrabold uppercase">GPS</span> <span id="fw-ver-header" role="button" tabindex="0" title="Tocca per cercare aggiornamenti" onclick="fwCheckUpdate(true)" class="ml-1 text-[8px] font-bold text-slate-400 cursor-pointer underline decoration-dotted">v13.11</span>
+                    Fidelity Wallet <span class="ml-1.5 px-1.5 py-0.2 rounded-full text-[8px] bg-emerald-500/20 text-emerald-500 font-extrabold uppercase">GPS</span> <span id="fw-ver-header" role="button" tabindex="0" title="Tocca per cercare aggiornamenti" onclick="fwCheckUpdate(true)" class="ml-1 text-[8px] font-bold text-slate-400 cursor-pointer underline decoration-dotted">v13.12</span>
                 </h1>
                 <p class="text-[10px] text-slate-500 dark:text-slate-400 block truncate" id="gps-status-text">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block align-middle mr-1 animate-pulse"></span>In attesa del GPS…
@@ -326,7 +326,7 @@
         </button>
     </nav>
 
-    <!-- v13.11 BARRA SELEZIONE MULTIPLA (copre la barra in basso mentre si seleziona) -->
+    <!-- v13.12 BARRA SELEZIONE MULTIPLA (copre la barra in basso mentre si seleziona) -->
     <div id="fw-sel-bar" class="hidden fixed bottom-0 left-0 right-0 z-[45] max-w-md mx-auto bg-cardLight/95 dark:bg-cardDark/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800 px-3 pt-2 shadow-2xl" style="padding-bottom:max(.5rem, env(safe-area-inset-bottom))">
         <div class="flex items-center gap-2">
             <button type="button" onclick="fwSelExit()" class="h-12 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold active:scale-95">Annulla</button>
@@ -336,7 +336,7 @@
         </div>
     </div>
 
-    <!-- v13.11 AVVISO NUOVA VERSIONE -->
+    <!-- v13.12 AVVISO NUOVA VERSIONE -->
     <div id="fw-upd-banner" class="hidden fixed top-0 left-0 right-0 z-[300] max-w-md mx-auto px-3">
         <div class="mt-2 bg-indigo-600 text-white rounded-2xl shadow-2xl p-3 flex items-center gap-3">
             <i class="fa-solid fa-arrow-rotate-right"></i>
@@ -769,8 +769,8 @@
                     </div>
                 </div>
                 <div class="pt-3 pb-4 border-t border-slate-200 dark:border-slate-800 text-center">
-                    <img src="./icons/icon-96.png?v=13.11" alt="" width="40" height="40" class="w-10 h-10 rounded-xl mx-auto mb-1.5 shadow-md">
-                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-300">Fidelity Wallet · versione <span id="fw-ver-settings">13.11</span></p>
+                    <img src="./icons/icon-96.png?v=13.12" alt="" width="40" height="40" class="w-10 h-10 rounded-xl mx-auto mb-1.5 shadow-md">
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-300">Fidelity Wallet · versione <span id="fw-ver-settings">13.12</span></p>
                     <p class="text-[10px] text-slate-400">Auto-compilazione carte • Negozi vicini &amp; Notifiche</p>
                     <button type="button" onclick="fwCheckUpdate(true)" class="mt-2 h-9 px-4 rounded-xl bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 active:scale-95"><i class="fa-solid fa-arrow-rotate-right mr-1.5"></i>Controlla aggiornamenti</button>
                     <p class="text-[10px] mt-1"><a href="./privacy.html" target="_blank" rel="noopener" class="underline text-indigo-500">Informativa sulla privacy</a></p>
@@ -784,10 +784,10 @@
         <div class="bg-cardLight dark:bg-cardDark text-slate-900 dark:text-slate-100 w-full max-w-3xl rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col h-[94dvh] sm:h-[90vh] overflow-hidden border border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
                 <div class="flex items-center gap-2 min-w-0">
-                    <img src="./icons/icon-96.png?v=13.11" alt="" width="36" height="36" class="w-9 h-9 rounded-xl shrink-0">
+                    <img src="./icons/icon-96.png?v=13.12" alt="" width="36" height="36" class="w-9 h-9 rounded-xl shrink-0">
                     <div class="min-w-0">
                         <h3 class="font-bold text-sm">Guida Utente</h3>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Fidelity Wallet · versione 13.11</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Fidelity Wallet · versione 13.12</p>
                     </div>
                 </div>
                 <button onclick="closeGuideModal()" aria-label="Chiudi guida" class="w-10 h-10 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -874,7 +874,7 @@
                     </div>
                 </details>
 
-                <p class="text-center text-[10px] text-slate-400 pt-1">Fidelity Wallet · v13.11 · <a href="./Guida%20Utente%20Wallet%20Fedelta.pdf" target="_blank" rel="noopener" class="underline">Guida in PDF (v13.2)</a> · <a href="./privacy.html" target="_blank" rel="noopener" class="underline">Privacy</a></p>
+                <p class="text-center text-[10px] text-slate-400 pt-1">Fidelity Wallet · v13.12 · <a href="./Guida%20Utente%20Wallet%20Fedelta.pdf" target="_blank" rel="noopener" class="underline">Guida in PDF (v13.2)</a> · <a href="./privacy.html" target="_blank" rel="noopener" class="underline">Privacy</a></p>
             </div>
         </div>
     </div>
@@ -910,7 +910,7 @@
             });
         }
 
-        /* v13.11: controllo della versione. Confronta la versione in uso con quella pubblicata (sempre dalla rete, mai dalla cache)
+        /* v13.12: controllo della versione. Confronta la versione in uso con quella pubblicata (sempre dalla rete, mai dalla cache)
            e, se è diversa, propone di aggiornare: svuota solo le copie dell'app (non le carte) e ricarica. */
         let fwLastUpdCheck = 0, fwRemoteVer = '';
         async function fwCheckUpdate(manual) {
@@ -1863,8 +1863,8 @@
             if (!('Notification' in window) || Notification.permission !== 'granted') return;
             const options = {
                 body: (address ? address + '\n' : '') + 'Tocca per aprire la carta.',
-                icon: './icons/icon-192.png?v=13.11',
-                badge: './icons/icon-96.png?v=13.11',
+                icon: './icons/icon-192.png?v=13.12',
+                badge: './icons/icon-96.png?v=13.12',
                 tag: 'fw-' + card.id,
                 data: { cardId: card.id },
                 actions: [{ action: 'open', title: 'Apri carta' }],
@@ -2362,7 +2362,7 @@
            Appena inserisci/scansioni una carta l'app: 1) riconosce il brand, 2) cerca il negozio più vicino su OpenStreetMap
            (indirizzo + coordinate), 3) ricava il dominio ufficiale (database interno -> sito del negozio su OSM -> Wikidata -> tentativo sul nome),
            4) scarica e memorizza il logo (resta disponibile anche offline) e il colore del brand, 5) salva tutto nella carta. */
-        const FW_VERSION = '13.11';
+        const FW_VERSION = '13.12';
         let fwEnrichBusy = false;
 
         function fwCleanDomain(u) {
@@ -2971,7 +2971,7 @@
             try { b64 = btoa(json); } catch (e) { b64 = btoa(unescape(encodeURIComponent(json))); }
             return window.location.origin + window.location.pathname + '?card=' + encodeURIComponent(b64);
         }
-        // v13.11: più carte in un solo link (?cards=). Con molte carte il link viene diviso in più parti.
+        // v13.12: più carte in un solo link (?cards=). Con molte carte il link viene diviso in più parti.
         function fwCardsShareUrl(list) {
             if (list.length === 1) return fwCardShareUrl(list[0]);
             const json = JSON.stringify(list.map(fwSharePayload));
@@ -3066,7 +3066,7 @@
             fwShowShareModal([card]);
         }
 
-        /* ===== v13.11 – selezione multipla delle carte da condividere ===== */
+        /* ===== v13.12 – selezione multipla delle carte da condividere ===== */
         let fwSelMode = false;
         const fwSel = new Set();
         function fwSelCards() { return cards.filter(c => fwSel.has(String(c.id))); }
@@ -4129,7 +4129,7 @@
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
     })();
     </script>
-<!-- v13.11 CONFIGURAZIONE GUIDATA -->
+<!-- v13.12 CONFIGURAZIONE GUIDATA -->
 <div id="fw-tour" class="hidden fixed inset-0 z-[200] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="fw-tour-title">
   <div class="w-full max-w-md bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-3xl shadow-2xl p-5 relative">
     <button onclick="fwTourClose()" aria-label="Chiudi guida" class="absolute top-3 right-3 w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
@@ -4146,7 +4146,7 @@
   const KEY='fw_tour_done_v1';
   const btn=(fn,icon,label)=>`<button onclick="${fn}" class="w-full h-12 mt-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold text-sm flex items-center justify-center gap-2"><i class="fa-solid ${icon}"></i>${label}</button>`;
   const steps=[
-    {t:'Benvenuto in Fidelity Wallet',h:`<img src="./icons/icon-192.png?v=13.11" alt="Logo Fidelity Wallet" class="w-24 h-24 rounded-3xl mx-auto mb-3 shadow-lg"><p class="text-sm text-center">Tutte le tue carte fedeltà in un unico posto, sempre con te, anche senza internet. Ti aiuto a configurare l'app in pochi passi.</p>`},
+    {t:'Benvenuto in Fidelity Wallet',h:`<img src="./icons/icon-192.png?v=13.12" alt="Logo Fidelity Wallet" class="w-24 h-24 rounded-3xl mx-auto mb-3 shadow-lg"><p class="text-sm text-center">Tutte le tue carte fedeltà in un unico posto, sempre con te, anche senza internet. Ti aiuto a configurare l'app in pochi passi.</p>`},
     {t:'Scegli il tema',h:`<p class="text-sm">Preferisci l'app chiara o scura? Puoi cambiarla quando vuoi con la luna in alto.</p>${btn("toggleTheme()","fa-circle-half-stroke","Cambia tema")}`},
     {t:'Posizione (consigliata)',h:`<p class="text-sm">Con la posizione l'app ti mostra per prima la carta del negozio in cui ti trovi. La posizione resta sul telefono.</p>${btn("fwTourGps()","fa-location-dot","Attiva la posizione")}<p id="fw-tour-gps" class="text-xs mt-2 text-slate-500"></p>`},
     {t:'Avvisi (facoltativo)',h:`<p class="text-sm">Ricevi un avviso quando sei vicino a un negozio di cui hai la carta.</p>${btn("requestNotificationPermission()","fa-bell","Attiva gli avvisi")}`},
