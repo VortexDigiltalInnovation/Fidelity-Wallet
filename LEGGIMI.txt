@@ -1,4 +1,9 @@
-# Fidelity Wallet — PWA v13.13
+# Fidelity Wallet — PWA v13.14
+
+## Novità v13.14 — Barra di ricerca e carte a icone integrate con lo sfondo
+- La barra di ricerca non ha più la fascia piena: i campi sono in vetro semi-trasparente e lo sfondo (sole/costellazioni) si vede attraverso. Quando scorri, sotto la barra compare un velo sfumato leggero per mantenere leggibili i campi.
+- Le carte in vista a icone sono semi-trasparenti e si adattano al tema chiaro/scuro. Le carte in vista elenco restano a colore pieno.
+- Service worker v13.14: apri l'app online una volta per ricevere l'aggiornamento.
 
 ## Novità v13.13 — Funzionamento offline rinforzato
 - Le librerie dell'app (stile, icone, codici a barre/QR, scanner, OCR) ora hanno una copia offline separata e senza limite: prima, dopo molti loghi scaricati, venivano cancellate e l'app offline perdeva stile e codici.
