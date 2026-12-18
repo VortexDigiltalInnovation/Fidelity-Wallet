@@ -1,4 +1,11 @@
-# Fidelity Wallet — PWA v13.12
+# Fidelity Wallet — PWA v13.13
+
+## Novità v13.13 — Funzionamento offline rinforzato
+- Le librerie dell'app (stile, icone, codici a barre/QR, scanner, OCR) ora hanno una copia offline separata e senza limite: prima, dopo molti loghi scaricati, venivano cancellate e l'app offline perdeva stile e codici.
+- A ogni apertura online l'app completa da sola le copie offline mancanti.
+- Rimossa una richiesta di rete inutile all'avvio (navigation preload).
+- Offline funzionano: carte, codici a barre/QR, ricerca, condivisione, backup locale. Servono la rete: Google Drive, ricerca automatica di logo/negozio vicino. L'OCR da foto offline funziona solo dopo averlo usato una volta online.
+- Per avere tutto offline: apri l'app online una volta (anche per ricevere questo aggiornamento) e attendi qualche secondo.
 
 ## Novità v13.12
 - Nuova icona a tutta grandezza (portafoglio con carte fedeltà italiane: Conad, MediaWorld, Esselunga, Coop, IKEA).

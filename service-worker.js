@@ -1,8 +1,12 @@
-/* Fidelity Wallet – Service Worker v13.12 */
-const VERSION = 'v13-12';
+/* Fidelity Wallet – Service Worker v13.13 */
+const VERSION = 'v13-13';
 const SHELL_CACHE = 'fidelity-wallet-shell-' + VERSION;
 const RUNTIME_CACHE = 'fidelity-wallet-runtime-' + VERSION;
 const RUNTIME_MAX_ENTRIES = 150;
+// v13.13: le librerie (Tailwind, FontAwesome, barcode, OCR...) stanno in una cache PROPRIA e senza limite:
+// prima condividevano la cache con i loghi e, dopo 150 loghi, le librerie venivano cancellate e l'app offline si rompeva.
+const LIBS_CACHE = 'fidelity-wallet-libs-v1';
+const IMAGE_HOSTS = ['icon.horse', 'cdn-icons-png.flaticon.com', 'www.google.com'];
 const NAV_TIMEOUT_MS = 3500;
 
 // File locali: obbligatori. Se uno manca l'installazione fallisce (comportamento voluto).
@@ -12,18 +16,18 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './privacy.html',
   './Guida%20Utente%20Wallet%20Fedelta.pdf',
-  './icons/favicon-64.png?v=13.12',
-  './icons/icon-72.png?v=13.12',
-  './icons/icon-96.png?v=13.12',
-  './icons/icon-128.png?v=13.12',
-  './icons/icon-144.png?v=13.12',
-  './icons/icon-152.png?v=13.12',
-  './icons/icon-192.png?v=13.12',
-  './icons/icon-384.png?v=13.12',
-  './icons/icon-512.png?v=13.12',
-  './icons/icon-maskable-192.png?v=13.12',
-  './icons/icon-maskable-512.png?v=13.12',
-  './icons/apple-touch-icon.png?v=13.12'
+  './icons/favicon-64.png?v=13.13',
+  './icons/icon-72.png?v=13.13',
+  './icons/icon-96.png?v=13.13',
+  './icons/icon-128.png?v=13.13',
+  './icons/icon-144.png?v=13.13',
+  './icons/icon-152.png?v=13.13',
+  './icons/icon-192.png?v=13.13',
+  './icons/icon-384.png?v=13.13',
+  './icons/icon-512.png?v=13.13',
+  './icons/icon-maskable-192.png?v=13.13',
+  './icons/icon-maskable-512.png?v=13.13',
+  './icons/apple-touch-icon.png?v=13.13'
 ];
 
 // Librerie esterne (versioni fisse): precache "best effort", senza bloccare l'installazione.
@@ -37,7 +41,8 @@ const CDN_PRECACHE = [
   'https://cdn.jsdelivr.net/npm/qrcode_js@1.0.0/qrcode.min.js',
   'https://unpkg.com/html5-qrcode@2.3.8',
   'https://unpkg.com/@zxing/library@0.21.3',
-  'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'
+  'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  'https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js'
 ];
 
 // Solo questi host vengono messi in cache. Tutto il resto (Google Drive/OAuth, Nominatim, ecc.)
@@ -50,6 +55,18 @@ const CACHEABLE_HOSTS = [
   'icon.horse',
   'cdn-icons-png.flaticon.com'
 ];
+function isFavicon(url) { return url.hostname === 'www.google.com' && url.pathname.indexOf('/s2/favicons') === 0; }
+
+// Scarica le librerie mancanti (best effort). Richiamata all'installazione e ogni volta che l'app si apre online,
+// così se il primo scaricamento era incompleto l'app si ripara da sola.
+async function ensureLibs() {
+  const cache = await caches.open(LIBS_CACHE);
+  await Promise.allSettled(CDN_PRECACHE.map(async url => {
+    if (await cache.match(url)) return;
+    const res = await fetch(new Request(url, { mode: 'no-cors', credentials: 'omit' }));
+    if (res && (res.ok || res.type === 'opaque')) await cache.put(url, res);
+  }));
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -60,23 +77,16 @@ self.addEventListener('install', event => {
       if (!res.ok) throw new Error('Precache fallito: ' + u);
       await shell.put(u, res);
     }));
-    const runtime = await caches.open(RUNTIME_CACHE);
-    await Promise.allSettled(CDN_PRECACHE.map(async url => {
-      const res = await fetch(new Request(url, { mode: 'no-cors', credentials: 'omit' }));
-      if (res && (res.ok || res.type === 'opaque')) await runtime.put(url, res);
-    }));
+    await ensureLibs();
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const keep = [SHELL_CACHE, RUNTIME_CACHE];
+    const keep = [SHELL_CACHE, RUNTIME_CACHE, LIBS_CACHE];
     const keys = await caches.keys();
     await Promise.all(keys.filter(k => (k.startsWith('wallet-fedelta') || k.startsWith('fidelity-wallet')) && !keep.includes(k)).map(k => caches.delete(k)));
-    if (self.registration.navigationPreload) {
-      try { await self.registration.navigationPreload.enable(); } catch (e) {}
-    }
     await self.clients.claim();
   })());
 });
@@ -121,14 +131,15 @@ async function staleWhileRevalidate(event, cacheName) {
 }
 
 // Librerie/immagini esterne: cache-first (le versioni sono fisse).
-async function cacheFirst(request) {
-  const cache = await caches.open(RUNTIME_CACHE);
-  const cached = await cache.match(request);
+async function cacheFirst(request, isImage) {
+  const cache = await caches.open(isImage ? RUNTIME_CACHE : LIBS_CACHE);
+  const cached = (await cache.match(request)) || (await (await caches.open(isImage ? LIBS_CACHE : RUNTIME_CACHE)).match(request));
   if (cached) return cached;
   try {
     const res = await fetch(request);
     if (res && (res.ok || res.type === 'opaque')) {
-      cache.put(request, res.clone()).then(() => trimCache(RUNTIME_CACHE, RUNTIME_MAX_ENTRIES)).catch(() => {});
+      const w = cache.put(request, res.clone());
+      (isImage ? w.then(() => trimCache(RUNTIME_CACHE, RUNTIME_MAX_ENTRIES)) : w).catch(() => {});
     }
     return res;
   } catch (err) {
@@ -159,14 +170,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (CACHEABLE_HOSTS.includes(url.hostname)) {
-    event.respondWith(cacheFirst(request));
+  if (isFavicon(url)) {
+    event.respondWith(cacheFirst(request, true));
+  } else if (CACHEABLE_HOSTS.includes(url.hostname)) {
+    event.respondWith(cacheFirst(request, IMAGE_HOSTS.includes(url.hostname)));
   }
   // Altri host: nessuna intercettazione.
 });
 
 self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data.type === 'ENSURE_LIBS') event.waitUntil(ensureLibs());
 });
 
 self.addEventListener('notificationclick', event => {
